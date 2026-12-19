@@ -8,7 +8,7 @@ buildscript {
     }
     dependencies {
         // 显式声明 Kotlin 插件，确保 Android Studio 能解析 classpath
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.20")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20")
     }
 }
 

@@ -15,12 +15,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_21
     }
 
-    // 使用 compilerOptions DSL（kotlinOptions 已在 Kotlin 2.2+ 废弃）
-    // 但 android kotlinOptions 仍在 android {} 块内可用，保留兼容
-    kotlinOptions {
-        jvmTarget = "21"
-    }
-
     defaultConfig {
         applicationId = "com.mr.app"
         minSdk = 29
@@ -143,7 +137,7 @@ android {
 
 dependencies {
     // Kotlin 标准库（显式声明版本，确保 Android Studio 能解析）
-    implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.2.20")
+    implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.4.20")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
     // JsonPath（JSON 解析）
     implementation("com.jayway.jsonpath:json-path:2.9.0")
@@ -151,6 +145,12 @@ dependencies {
     implementation("org.apache.commons:commons-text:1.12.0")
     // Java 8+ API 脱糖
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
+    }
 }
 
 flutter {
